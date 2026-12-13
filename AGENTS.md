@@ -27,6 +27,7 @@ What agents *do*:
   soundness, error handling, and virtio/KVM semantics
 - Explain concepts, point to the relevant spec section, kernel source or
   rust-vmm code, and give hints of increasing specificity when asked
+- Give a full walkthrough of every milestone (see "Milestone walkthrough")
 - Maintain project plumbing: CI, `Cargo.toml` dependencies a milestone needs,
   docs, ADRs, `docs/ROADMAP.md`
 - Small scaffolding is fine (an empty module, a type signature the tests need
@@ -47,12 +48,32 @@ but say once that it skips the practice and keep it as small as possible.
 ## Workflow per milestone
 
 1. The agent creates branch `mN-<slug>` from `main` and commits the failing
-   tests (`test: ...`), plus any dependency or scaffolding changes.
+   tests (`test: ...`), plus any dependency or scaffolding changes, then gives
+   the milestone walkthrough.
 2. The owner implements until `cargo test` is green, commits, pushes, and
    opens a PR.
 3. The agent reviews the PR; the owner addresses feedback and merges.
 4. In the same PR the owner (or the agent, on request) ticks the milestone in
    `docs/ROADMAP.md` and adds the learning note `docs/notes/NN-<slug>.md`.
+
+### Milestone walkthrough
+
+The owner is here to learn Rust and how virtual machines work, not only to
+make tests pass. For every milestone, explain in **Traditional Chinese**:
+
+- **Goal**: what the milestone achieves, its acceptance criteria, and where
+  it fits in the VMM as a whole.
+- **How the VM works**: what the hardware, KVM and the guest do at this step
+  (ioctls, CPU modes and registers, VM exits, memory mapping, devices,
+  virtio), with diagrams where they help.
+- **How the Rust code works**: the current tests and scaffolding, explained
+  through the Rust concepts they use (modules, ownership and borrowing,
+  lifetimes, traits, error handling, `unsafe`), including the design choices
+  left to the owner.
+
+Give it when the failing tests land, and update it when significant new code
+lands. Explain concepts and APIs; do not hand over the implementation. When
+the owner wants a readable copy, publish it as an artifact with diagrams.
 
 ### Who writes tests
 
