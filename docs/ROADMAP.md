@@ -6,13 +6,15 @@ milestone in the PR that completes it. Design rationale lives in
 
 ## v1.0: x86_64 Linux guest with virtio-blk
 
-- [ ] **M0: Project setup**
+- [x] **M0: Project setup**
   - rustup installed locally; `cargo build` and `cargo test` work
   - Repository skeleton, dual license, README, `AGENTS.md`, ADRs
   - CI runs fmt, clippy and tests; record whether the GitHub runner exposes
     `/dev/kvm`
   - Local `/dev/kvm` is accessible to the owner's user
   - *Done when*: CI is green on the M0 PR.
+  - *Result*: GitHub-hosted `ubuntu-latest` runners expose `/dev/kvm`, so
+    KVM integration tests run in CI (PR #1).
 
 - [ ] **M1: Hello, KVM**
   - Open `/dev/kvm`, create a VM, map guest memory with `vm-memory`, create
