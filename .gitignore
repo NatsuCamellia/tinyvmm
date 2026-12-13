@@ -1,0 +1,3 @@
+/target
+# Guest kernels, initramfs and disk images are downloaded or built locally.
+/images
