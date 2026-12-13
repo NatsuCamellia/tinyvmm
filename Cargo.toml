@@ -6,6 +6,9 @@ description = "A tiny KVM-based virtual machine monitor, built from scratch on r
 license = "Apache-2.0 OR BSD-3-Clause"
 publish = false
 
+# Added milestone by milestone (see docs/ROADMAP.md).
 [dependencies]
-# Added milestone by milestone (see docs/ROADMAP.md): M1 brings kvm-ioctls,
-# kvm-bindings and vm-memory.
+# M1: Hello, KVM
+kvm-bindings = "0.14.2"
+kvm-ioctls = "0.25.1"
+vm-memory = { version = "0.18.0", features = ["backend-mmap"] }
